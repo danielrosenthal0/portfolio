@@ -1,52 +1,55 @@
-'use client'
-import Image from 'next/image'
-import NavBar from './components/NavBar'
-import uzi from "./assets/uzi.png"
-import Link from 'next/link'
+import Image from "next/image";
+import AnimatedBackground from "./components/AnimatedBackground";
+import ProjectsSection from "./components/ProjectsSection";
+import uzi from "./assets/uzi.png";
+import Link from "next/link";
+import { aiProjects, projects } from "../data/projects";
 
 export default function Page() {
   return (
-    <div className="page-bg min-h-screen text-white">
-      {/* <NavBar /> */}
+    <div className="page-bg relative isolate min-h-screen text-white">
+      <AnimatedBackground />
 
       <main className="max-w-5xl mx-auto px-6 py-64">
         <section className="flex flex-col-reverse md:flex-row items-center gap-10">
-          {/* Text */}
+
           <div className="w-full md:w-2/3 flex flex-col items-center md:items-start text-center md:text-left">
-            <p className="text-sm uppercase tracking-wide text-[var(--tertiary-color)]/80 mb-2">software engineer</p>
+            <p className="text-sm uppercase tracking-wide text-[var(--tertiary-color)]/80 mb-2">
+              software engineer
+            </p>
 
             <h1 className="text-4xl md:text-5xl font-extrabold leading-tight">
-              hi, i'm <span className="text-[var(--tertiary-color)]">daniel</span>.
-              <span className="block text-lg font-normal mt-3 text-[var(--tertiary-color)]">i'm a software engineer living in nyc</span>
+              hi, i'm{" "}
+              <span className="text-[var(--tertiary-color)]">daniel</span>.
+              <span className="block text-lg font-normal mt-3 text-[var(--tertiary-color)]">
+                i'm a software engineer living in nyc
+              </span>
             </h1>
 
             <p className="mt-6 max-w-xl text-[var(--tertiary-color)]">
-              i work at threshold.world and build production-ready web apps, tools, and interactive projects.
-              this site showcases my projects and experiments.
+              i work at threshold.world and build production-ready web apps,
+              tools, and interactive projects. this site showcases my projects
+              and experiments.
             </p>
 
-            <div className="mt-8 flex flex-col sm:flex-row gap-3">
-              <Link
-                href="/projects"
-                className="inline-flex items-center justify-center px-5 py-3 rounded-md glass-button text-white font-medium shadow-md"
-              >
-                View Projects
-              </Link>
-
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center px-5 py-3 rounded-md glass-button text-white"
-              >
-                Contact
-              </Link>
-            </div>
-
             <div className="mt-6 flex gap-4 text-white/80">
-              <Link href="https://github.com/danielrosenthal0" target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-[var(--tertiary-color)] transition">
+              <Link
+                href="https://github.com/danielrosenthal0"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+                className="hover:text-[var(--tertiary-color)] transition"
+              >
                 github
               </Link>
 
-              <Link href="https://linkedin.com/in/daniel-b-rosenthal" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hover:text-[var(--tertiary-color)] transition">
+              <Link
+                href="https://linkedin.com/in/daniel-b-rosenthal"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="hover:text-[var(--tertiary-color)] transition"
+              >
                 linkedin
               </Link>
             </div>
@@ -64,7 +67,8 @@ export default function Page() {
             </div>
           </div>
         </section>
+        <ProjectsSection projects={projects} aiProjects={aiProjects} />
       </main>
     </div>
-  )
+  );
 }
